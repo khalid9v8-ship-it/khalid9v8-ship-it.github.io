@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Khalid Awad · Cybersecurity &amp; Network Security</title>
+<meta name="description" content="Khalid Awad, Applied Computer Science student at King Saud University focused on cybersecurity and network security. Projects in GNS3, Cisco OSPF and Wireshark.">
+<meta name="theme-color" content="#f5f3ee">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script>
+  (function () {
+    var t = localStorage.getItem('theme');
+    if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', t);
+  })();
+</script>
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+
+<header class="bar" id="top">
+  <a class="brand" href="#top" aria-label="Khalid Awad">
+    <span class="brand-mark" aria-hidden="true">KA</span>
+    <span class="brand-name" data-i18n="name">Khalid Awad</span>
+  </a>
+  <nav class="nav" aria-label="Sections">
+    <a href="#projects" data-i18n="nav.projects">Projects</a>
+    <a href="#skills" data-i18n="nav.skills">Skills</a>
+    <a href="#training" data-i18n="nav.training">Certificates</a>
+    <a href="#contact" data-i18n="nav.contact">Contact</a>
+  </nav>
+  <div class="bar-actions">
+    <button class="chip-btn" id="langBtn" type="button" aria-label="Switch language">العربية</button>
+    <button class="icon-btn" id="themeBtn" type="button" aria-label="Switch light or dark theme">
+      <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+      <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- HERO -->
+<section class="hero" aria-labelledby="heroName">
+  <svg class="hero-net" viewBox="0 0 600 600" aria-hidden="true">
+    <g class="links">
+      <line x1="150" y1="150" x2="450" y2="150"/>
+      <line x1="150" y1="150" x2="150" y2="450"/>
+      <line x1="150" y1="150" x2="450" y2="450"/>
+      <line x1="450" y1="150" x2="150" y2="450"/>
+      <line x1="450" y1="150" x2="450" y2="450"/>
+      <line x1="150" y1="450" x2="450" y2="450"/>
+    </g>
+    <g class="nodes">
+      <circle cx="150" cy="150" r="9"/><circle cx="450" cy="150" r="9"/>
+      <circle cx="150" cy="450" r="9"/><circle cx="450" cy="450" r="9"/>
+    </g>
+  </svg>
+
+  <div class="hero-text">
+    <p class="eyebrow mono reveal" data-i18n="hero.eyebrow">Cybersecurity · Network Security</p>
+    <h1 id="heroName" class="hero-name">
+      <span class="line"><span data-i18n="hero.first">Khalid</span></span>
+      <span class="line"><span data-i18n="hero.last">Awad</span></span>
+    </h1>
+    <p class="hero-role reveal" data-i18n="hero.role">Applied Computer Science student at King Saud University</p>
+    <p class="hero-avail reveal"><span class="dot" aria-hidden="true"></span><span data-i18n="hero.avail">Available for a six-month co-op from summer 2027</span></p>
+    <div class="hero-cta reveal">
+      <a class="btn btn-solid" href="#projects" data-i18n="hero.cta1">How my projects work</a>
+      <a class="btn btn-line" href="assets/Khalid_Awad_CV.pdf" download data-i18n="hero.cta2">Download CV</a>
+    </div>
+  </div>
+
+  <figure class="hero-photo reveal">
+    <div class="photo-frame">
+      <img src="assets/photo.jpg" alt="Khalid Awad" width="1103" height="1426" decoding="async" onerror="this.closest('.photo-frame').classList.add('no-photo')">
+      <span class="photo-fallback" aria-hidden="true">KA</span>
+    </div>
+    <figcaption class="mono" data-i18n="hero.loc">Riyadh, Saudi Arabia</figcaption>
+  </figure>
+
+  <div class="terminal reveal" aria-label="Terminal">
+    <div class="term-head"><span></span><span></span><span></span><b class="mono">R1#</b></div>
+    <pre class="mono" id="termOut" aria-live="off"></pre>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="section about" id="about" aria-labelledby="aboutTitle">
+  <div class="sec-head reveal">
+    <span class="sec-num mono">01</span>
+    <h2 id="aboutTitle" data-i18n="about.title">About</h2>
+  </div>
+  <div class="about-grid">
+    <p class="lead reveal" data-i18n="about.lead">I build networks in the lab, then open the packets in Wireshark to see what actually happens on the wire.</p>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="section" id="projects" aria-labelledby="projTitle">
+  <div class="sec-head reveal">
+    <span class="sec-num mono">02</span>
+    <h2 id="projTitle" data-i18n="proj.title">Projects, and how each one works</h2>
+  </div>
+
+  <!-- Project 1 -->
+  <article class="project" id="conclusion" aria-labelledby="p1Title">
+    <header class="proj-head reveal">
+      <p class="mono tag" data-i18n="p1.course">COS370 Network Simulation · King Saud University · Fall 2026</p>
+      <h3 id="p1Title" data-i18n="p1.title">Conclusion Project: Multi-Service Network Lab</h3>
+      <p class="proj-sum" data-i18n="p1.sum">A routed network built in GNS3 and VMware: four Cisco c7200 routers run OSPF in one area, and nine virtual machines connect to four LANs. Four are Windows 7 clients and five are servers for DNS, web, mail, FTP and VoIP.</p>
+      <ul class="stats">
+        <li><b>4</b><span data-i18n="p1.s1">Cisco routers</span></li>
+        <li><b>4</b><span data-i18n="p1.s2">switches</span></li>
+        <li><b>9</b><span data-i18n="p1.s3">virtual machines</span></li>
+        <li><b>5</b><span data-i18n="p1.s4">services</span></li>
+      </ul>
+    </header>
+
+    <div class="lab reveal">
+      <div class="lab-controls" role="group" aria-label="Path finder">
+        <p class="lab-title" data-i18n="p1.labTitle">Pick a client and a service to see the path OSPF chooses</p>
+        <div class="pick">
+          <span class="pick-label" data-i18n="p1.from">From</span>
+          <div class="seg" id="fromSeg">
+            <button type="button" data-from="R1" aria-pressed="true">Client 1</button>
+            <button type="button" data-from="R2" aria-pressed="false">Client 2</button>
+            <button type="button" data-from="R3" aria-pressed="false">Client 3</button>
+            <button type="button" data-from="R4" aria-pressed="false">Client 4</button>
+          </div>
+        </div>
+        <div class="pick">
+          <span class="pick-label" data-i18n="p1.to">To</span>
+          <div class="seg" id="toSeg">
+            <button type="button" data-to="DNS" aria-pressed="false">DNS</button>
+            <button type="button" data-to="Web" aria-pressed="true">Web</button>
+            <button type="button" data-to="Mail" aria-pressed="false">Mail</button>
+            <button type="button" data-to="FTP" aria-pressed="false">FTP</button>
+            <button type="button" data-to="VoIP" aria-pressed="false">VoIP</button>
+          </div>
+        </div>
+        <div class="readout" aria-live="polite">
+          <div class="mono path" id="pathText">R1 → R2</div>
+          <div class="cost"><span data-i18n="p1.cost">Total link cost</span> <b class="mono" id="pathCost">1</b></div>
+          <p class="note" id="pathNote"></p>
+        </div>
+        <p class="fine" data-i18n="p1.fine">Calculated from the OSPF costs configured on each link (ip ospf cost). Lowest total wins.</p>
+      </div>
+
+      <div class="topo-wrap">
+        <svg class="topo" id="topo" viewBox="0 0 720 520" role="img" aria-labelledby="topoT">
+          <title id="topoT">Conclusion project topology: four routers in a full mesh with OSPF costs, and four LANs</title>
+          <g id="lanLinks"></g>
+          <g id="links"></g>
+          <g id="lans"></g>
+          <g id="routers"></g>
+          <circle id="packet" r="8" cx="-20" cy="-20"/>
+        </svg>
+      </div>
+    </div>
+
+    <div class="how reveal">
+      <h4 data-i18n="how">How I built it</h4>
+      <ol class="steps">
+        <li><b data-i18n="p1.h1t">Address plan</b><span data-i18n="p1.h1">Split 189.9.0.0/16 into /20 subnets: four LANs (N1–N4) and six router-to-router links.</span></li>
+        <li><b data-i18n="p1.h2t">Topology in GNS3</b><span data-i18n="p1.h2">Placed four c7200 routers and four Ethernet switches, and attached each VMware machine through a GNS3 Cloud node on its own host-only VMnet.</span></li>
+        <li><b data-i18n="p1.h3t">Routing</b><span data-i18n="p1.h3">Configured the interfaces and OSPF process 1 in area 0 with a cost on every link. R2 advertises a default route (default-information originate always).</span></li>
+        <li><b data-i18n="p1.h4t">Servers</b><span data-i18n="p1.h4">DNS zone khalid.com with A and MX records plus a reverse zone, IIS web and FTP, hMailServer for SMTP/POP3/IMAP, and Asterisk with SIP extensions 6000–6003.</span></li>
+        <li><b data-i18n="p1.h5t">Clients</b><span data-i18n="p1.h5">Four Windows 7 clients using DNS 189.9.32.3 and their LAN's .1 gateway, with Thunderbird, MicroSIP, Internet Explorer and ftp.exe.</span></li>
+        <li><b data-i18n="p1.h6t">Documentation</b><span data-i18n="p1.h6">Wrote the expected routing table for each router and matched it against show ip route on R1–R4.</span></li>
+      </ol>
+    </div>
+
+    <details class="more reveal">
+      <summary data-i18n="p1.more">Address plan and servers</summary>
+      <div class="tables">
+        <div class="tbl-wrap">
+          <table>
+            <caption data-i18n="p1.t1">LANs</caption>
+            <thead><tr><th>LAN</th><th data-i18n="th.subnet">Subnet</th><th data-i18n="th.gw">Gateway</th><th data-i18n="th.hosts">Hosts</th></tr></thead>
+            <tbody>
+              <tr><td>N1</td><td class="mono">189.9.32.0/20</td><td class="mono">R1 · .32.1</td><td data-i18n="p1.n1">Client 1, DNS</td></tr>
+              <tr><td>N2</td><td class="mono">189.9.64.0/20</td><td class="mono">R2 · .64.1</td><td data-i18n="p1.n2">Client 2, Web</td></tr>
+              <tr><td>N3</td><td class="mono">189.9.16.0/20</td><td class="mono">R3 · .16.1</td><td data-i18n="p1.n3">Client 3, Mail</td></tr>
+              <tr><td>N4</td><td class="mono">189.9.48.0/20</td><td class="mono">R4 · .48.1</td><td data-i18n="p1.n4">Client 4, VoIP, FTP</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="tbl-wrap">
+          <table>
+            <caption data-i18n="p1.t2">Router-to-router links</caption>
+            <thead><tr><th data-i18n="th.link">Link</th><th data-i18n="th.subnet">Subnet</th><th data-i18n="th.cost">OSPF cost</th></tr></thead>
+            <tbody>
+              <tr><td>R1–R2</td><td class="mono">189.9.80.0/20</td><td class="mono">1</td></tr>
+              <tr><td>R1–R3</td><td class="mono">189.9.96.0/20</td><td class="mono">2</td></tr>
+              <tr><td>R1–R4</td><td class="mono">189.9.112.0/20</td><td class="mono">2</td></tr>
+              <tr><td>R2–R3</td><td class="mono">189.9.128.0/20</td><td class="mono">5</td></tr>
+              <tr><td>R2–R4</td><td class="mono">189.9.144.0/20</td><td class="mono">7</td></tr>
+              <tr><td>R3–R4</td><td class="mono">189.9.160.0/20</td><td class="mono">3</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="tbl-wrap wide">
+          <table>
+            <caption data-i18n="p1.t3">Servers</caption>
+            <thead><tr><th data-i18n="th.role">Role</th><th>IP</th><th data-i18n="th.sw">Software</th></tr></thead>
+            <tbody>
+              <tr><td>DNS</td><td class="mono">189.9.32.3</td><td>Windows Server 2012 R2</td></tr>
+              <tr><td>Web</td><td class="mono">189.9.64.3</td><td>IIS</td></tr>
+              <tr><td>Mail</td><td class="mono">189.9.16.3</td><td>hMailServer 5.6.7</td></tr>
+              <tr><td>FTP</td><td class="mono">189.9.48.4</td><td>IIS FTP</td></tr>
+              <tr><td>VoIP</td><td class="mono">189.9.48.3</td><td>AsteriskNOW (Asterisk 1.4.5)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </details>
+
+    <div class="proj-links reveal">
+      <a class="btn btn-line" href="https://github.com/khalid9v8-ship-it/conclusion-network-lab" target="_blank" rel="noopener" data-i18n="links.repo">Project on GitHub</a>
+      <a class="btn btn-ghost" href="https://github.com/khalid9v8-ship-it/conclusion-network-lab/tree/main/configs" target="_blank" rel="noopener" data-i18n="links.configs">Router configs</a>
+      <a class="btn btn-ghost" href="https://github.com/khalid9v8-ship-it/conclusion-network-lab/blob/main/docs/Conclusion_Configuration.pdf" target="_blank" rel="noopener" data-i18n="links.report">Report (PDF)</a>
+    </div>
+    <p class="tools mono">GNS3 · Cisco IOS · OSPF · VMware · Windows Server 2012 R2 · hMailServer · Asterisk · Windows 7</p>
+  </article>
+
+  <!-- Project 2 -->
+  <article class="project" id="ospf" aria-labelledby="p2Title">
+    <header class="proj-head reveal">
+      <p class="mono tag" data-i18n="p2.course">COS372 Network Simulation · King Saud University · Fall 2026</p>
+      <h3 id="p2Title" data-i18n="p2.title">OSPF Configuration and Header Analysis</h3>
+      <p class="proj-sum" data-i18n="p2.sum">Four Cisco routers in GNS3 run OSPF in area 0. I captured the OSPF traffic on the R1–R2 link in Wireshark, decoded the Hello and Link State Update packets field by field, and checked the values against the routers' own output.</p>
+      <ul class="stats">
+        <li><b>5</b><span data-i18n="p2.s1">OSPF packet types seen</span></li>
+        <li><b>24</b><span data-i18n="p2.s2">byte common header</span></li>
+        <li><b>4</b><span data-i18n="p2.s3">links in R1's LSA</span></li>
+        <li><b>10/40</b><span data-i18n="p2.s4">s hello / dead</span></li>
+      </ul>
+    </header>
+
+    <div class="wire reveal">
+      <div class="wire-stage" aria-hidden="true">
+        <div class="rt rt-a"><b>R1</b><span class="mono">189.9.80.1</span><em data-i18n="p2.bdr">BDR</em></div>
+        <div class="cable"><span class="pkt hello" id="pktA">Hello</span><span class="pkt hello back" id="pktB">Hello</span><span class="pkt lsu" id="pktC">LSU</span></div>
+        <div class="rt rt-b"><b>R2</b><span class="mono">189.9.80.2</span><em data-i18n="p2.dr">DR</em></div>
+      </div>
+      <div class="wire-controls">
+        <div class="seg" id="frameSeg" role="tablist" aria-label="Frame">
+          <button type="button" role="tab" data-frame="lsu" aria-selected="true" data-i18n="p2.tab1">Frame 52 · LS Update</button>
+          <button type="button" role="tab" data-frame="hello" aria-selected="false" data-i18n="p2.tab2">Frames 85 / 88 · Hello</button>
+        </div>
+      </div>
+
+      <div class="frame-panel" id="panel-lsu">
+        <p class="mono frame-line">189.9.80.1 → 224.0.0.6 <span data-i18n="p2.alld">(AllDRouters)</span> · 134 bytes</p>
+        <p class="hint" data-i18n="p2.hint">Tap a field of the OSPF common header (24 bytes)</p>
+        <div class="bytes" id="hdrBytes"></div>
+        <div class="field-info" id="fieldInfo" aria-live="polite"></div>
+
+        <div class="lsa">
+          <h5 data-i18n="p2.lsaH">LSA header and Router-LSA</h5>
+          <dl class="kv">
+            <div><dt data-i18n="p2.k1">LSA type</dt><dd class="mono">1 · Router-LSA</dd></div>
+            <div><dt data-i18n="p2.k2">Link State ID / Advertising router</dt><dd class="mono">189.9.112.1</dd></div>
+            <div><dt data-i18n="p2.k3">Sequence</dt><dd class="mono">0x80000004</dd></div>
+            <div><dt data-i18n="p2.k4">Checksum / Length</dt><dd class="mono">0x12ae · 72</dd></div>
+          </dl>
+          <div class="tbl-wrap">
+            <table>
+              <caption data-i18n="p2.linksCap">The four links inside the LSA</caption>
+              <thead><tr><th>#</th><th data-i18n="th.if">Interface</th><th data-i18n="th.type">Type</th><th>Link ID</th><th data-i18n="th.metric">Metric</th></tr></thead>
+              <tbody>
+                <tr><td>1</td><td class="mono">f2/0</td><td data-i18n="p2.transit">2 · Transit</td><td class="mono">189.9.112.2 <small>(DR, R4)</small></td><td class="mono">2</td></tr>
+                <tr><td>2</td><td class="mono">f1/0</td><td data-i18n="p2.transit">2 · Transit</td><td class="mono">189.9.96.2 <small>(DR, R3)</small></td><td class="mono">2</td></tr>
+                <tr><td>3</td><td class="mono">f0/1</td><td data-i18n="p2.transit">2 · Transit</td><td class="mono">189.9.80.2 <small>(DR, R2)</small></td><td class="mono">1</td></tr>
+                <tr><td>4</td><td class="mono">f0/0</td><td data-i18n="p2.stub">3 · Stub</td><td class="mono">189.9.32.0 <small>(LAN)</small></td><td class="mono">1</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="calc mono">72 = 20 + 4 + 4 × 12</p>
+          <p class="fine" data-i18n="p2.calc">LSA length check: 20-byte header, 4 bytes of flags and link count, and 12 bytes for each of the four links.</p>
+        </div>
+      </div>
+
+      <div class="frame-panel" id="panel-hello" hidden>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th data-i18n="th.field">Field</th><th data-i18n="p2.f85">Frame 85 (R1)</th><th data-i18n="p2.f88">Frame 88 (R2)</th></tr></thead>
+            <tbody>
+              <tr><td data-i18n="p2.r1">Source → destination</td><td class="mono">189.9.80.1 → 224.0.0.5</td><td class="mono">189.9.80.2 → 224.0.0.5</td></tr>
+              <tr><td>Router ID</td><td class="mono">189.9.112.1</td><td class="mono">189.9.144.1</td></tr>
+              <tr><td data-i18n="p2.r3">Network mask</td><td class="mono">255.255.240.0</td><td class="mono">255.255.240.0</td></tr>
+              <tr><td data-i18n="p2.r4">Hello / dead interval</td><td class="mono">10 s / 40 s</td><td class="mono">10 s / 40 s</td></tr>
+              <tr><td data-i18n="p2.r5">Options / priority</td><td class="mono">0x12 (E, L) / 1</td><td class="mono">0x12 (E, L) / 1</td></tr>
+              <tr><td>DR / BDR</td><td class="mono">R2 / R1</td><td class="mono">R2 / R1</td></tr>
+              <tr><td data-i18n="p2.r7">Neighbor</td><td class="mono">189.9.144.1 (R2)</td><td class="mono">189.9.112.1 (R1)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="how reveal">
+      <h4 data-i18n="how">How I built it</h4>
+      <ol class="steps">
+        <li><b data-i18n="p2.h1t">OSPF network</b><span data-i18n="p2.h1">Four routers in GNS3, OSPF process 1 in area 0, /20 subnets and a configured cost on every interface.</span></li>
+        <li><b data-i18n="p2.h2t">Capture</b><span data-i18n="p2.h2">Started Wireshark on the R1–R2 link (189.9.80.0/20) while the routers formed their adjacency.</span></li>
+        <li><b data-i18n="p2.h3t">Packet types</b><span data-i18n="p2.h3">Found all five types in order: Hello, Database Description, LS Request, LS Update and LS Acknowledge.</span></li>
+        <li><b data-i18n="p2.h4t">Decode</b><span data-i18n="p2.h4">Broke frame 52 down into the common header, the LSA header and the four router links, and compared Hello frames 85 and 88.</span></li>
+        <li><b data-i18n="p2.h5t">Check on the routers</b><span data-i18n="p2.h5">Matched the capture with show ip ospf database router, show ip ospf neighbor and show ip ospf interface: same sequence, checksum, links and metrics, R2 as DR and R1 as BDR.</span></li>
+        <li><b data-i18n="p2.h6t">Theory vs. capture</b><span data-i18n="p2.h6">Compared the textbook header formats (Forouzan, chapter 11) with what was actually on the wire.</span></li>
+      </ol>
+    </div>
+
+    <details class="more reveal">
+      <summary data-i18n="p2.more">Theory vs. capture</summary>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th data-i18n="th.field">Field</th><th data-i18n="th.book">Textbook</th><th data-i18n="th.cap">Capture</th><th data-i18n="th.res">Result</th></tr></thead>
+          <tbody>
+            <tr><td data-i18n="p2.c1">Common header size</td><td>24 bytes</td><td>24 bytes</td><td data-i18n="r.same">Same</td></tr>
+            <tr><td data-i18n="p2.c2">Authentication field</td><td data-i18n="p2.c2b">Drawn as 32 bits on the slide</td><td data-i18n="p2.c2c">8 bytes of zeros, auth type 0</td><td data-i18n="p2.c2r">Different (slide drawing)</td></tr>
+            <tr><td data-i18n="p2.c3">Link type</td><td data-i18n="p2.c3b">Point-to-point in the example</td><td data-i18n="p2.c3c">3 × Transit + 1 × Stub</td><td data-i18n="p2.c3r">Different (Ethernet, not serial)</td></tr>
+            <tr><td data-i18n="p2.c4">Link ID (transit)</td><td data-i18n="p2.c4b">Address of the DR</td><td data-i18n="p2.c4c">DR interface IPs</td><td data-i18n="r.same">Same</td></tr>
+            <tr><td data-i18n="p2.c5">Metric</td><td data-i18n="p2.c5b">Cost of the link</td><td data-i18n="p2.c5c">2, 2, 1, 1 = configured ip ospf cost</td><td data-i18n="p2.c5r">Same idea</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </details>
+
+    <div class="proj-links reveal">
+      <a class="btn btn-line" href="https://github.com/khalid9v8-ship-it/ospf-header-analysis" target="_blank" rel="noopener" data-i18n="links.repo">Project on GitHub</a>
+      <a class="btn btn-ghost" href="https://github.com/khalid9v8-ship-it/ospf-header-analysis/blob/main/capture/ospf_r1_r2_hello_lsu.pcapng" target="_blank" rel="noopener" data-i18n="links.pcap">Wireshark capture</a>
+      <a class="btn btn-ghost" href="https://github.com/khalid9v8-ship-it/ospf-header-analysis/blob/main/docs/OSPF_Header_Analysis.pdf" target="_blank" rel="noopener" data-i18n="links.report">Report (PDF)</a>
+    </div>
+    <p class="tools mono">GNS3 · Cisco IOS · OSPF · Wireshark</p>
+  </article>
+</section>
+
+<!-- SKILLS -->
+<section class="section" id="skills" aria-labelledby="skillsTitle">
+  <div class="sec-head reveal">
+    <span class="sec-num mono">03</span>
+    <h2 id="skillsTitle" data-i18n="skills.title">Skills</h2>
+    <p class="sec-sub" data-i18n="skills.sub">All at an intermediate level</p>
+  </div>
+  <div class="skill-groups">
+    <div class="sg reveal"><h3 data-i18n="skills.g1">Networking</h3><ul><li>Cisco IOS</li><li>OSPF</li><li>GNS3</li><li>Wireshark</li><li>VMware</li></ul></div>
+    <div class="sg reveal"><h3 data-i18n="skills.g2">Systems and services</h3><ul><li>Windows Server (DNS, IIS, FTP)</li><li>Asterisk</li><li>Linux</li><li>Kali Linux</li></ul></div>
+    <div class="sg reveal"><h3 data-i18n="skills.g3">Security and programming</h3><ul><li>SIEM</li><li>Python</li><li>SQL</li></ul></div>
+  </div>
+</section>
+
+<!-- TRAINING -->
+<section class="section" id="training" aria-labelledby="trTitle">
+  <div class="sec-head reveal">
+    <span class="sec-num mono">04</span>
+    <h2 id="trTitle" data-i18n="tr.title">Certificates and courses</h2>
+  </div>
+  <ol class="timeline">
+    <li class="tl reveal">
+      <span class="tl-date mono" data-i18n="tr.d1">Nov 2024</span>
+      <div>
+        <h3 data-i18n="tr.t1">Google Cybersecurity Professional Certificate</h3>
+        <p class="tl-org">Google · Coursera</p>
+        <p data-i18n="tr.p1">Eight courses, including networks and network security, Linux and SQL, detection and response, and automating security tasks with Python.</p>
+        <a class="link" href="https://coursera.org/verify/professional-cert/R6753F7WU65O" target="_blank" rel="noopener" data-i18n="tr.verify">Verify certificate ↗</a>
+      </div>
+    </li>
+    <li class="tl reveal">
+      <span class="tl-date mono" data-i18n="tr.d2">Mar 2026</span>
+      <div>
+        <h3 data-i18n="tr.t2">Advanced CTF Track · Certificate of Attendance</h3>
+        <p class="tl-org">CyberGuard Club</p>
+        <p data-i18n="tr.p2">Reverse engineering, digital forensics, OSINT, web security and Capture The Flag challenges.</p>
+      </div>
+    </li>
+    <li class="tl reveal">
+      <span class="tl-date mono" data-i18n="tr.d3">6 months</span>
+      <div>
+        <h3 data-i18n="tr.t3">English Language Course</h3>
+        <p class="tl-org">Wall Street English</p>
+      </div>
+    </li>
+  </ol>
+
+  <div class="mini-grid">
+    <div class="mini reveal"><h3 data-i18n="mini.lang">Languages</h3><p data-i18n="mini.langV">Arabic (native) · English (very good)</p></div>
+    <div class="mini reveal"><h3 data-i18n="mini.act">Activities</h3><p data-i18n="mini.actV">Member, Emerging Technologies Club</p></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section contact" id="contact" aria-labelledby="ctTitle">
+  <div class="sec-head reveal">
+    <span class="sec-num mono">05</span>
+    <h2 id="ctTitle" data-i18n="ct.title">Contact</h2>
+  </div>
+  <p class="ct-lead reveal" data-i18n="ct.lead">Open to a six-month co-op in cybersecurity or network security from summer 2027.</p>
+  <div class="ct-row reveal">
+    <a class="ct-mail mono" href="mailto:khalid9v8@gmail.com">khalid9v8@gmail.com</a>
+    <button class="chip-btn" id="copyBtn" type="button" data-i18n="ct.copy">Copy email</button>
+  </div>
+  <div class="ct-links reveal">
+    <a class="btn btn-line" href="https://www.linkedin.com/in/khalid-awad-a07b19221/" target="_blank" rel="noopener">LinkedIn ↗</a>
+    <a class="btn btn-line" href="https://github.com/khalid9v8-ship-it" target="_blank" rel="noopener">GitHub ↗</a>
+    <a class="btn btn-solid" href="assets/Khalid_Awad_CV.pdf" download data-i18n="hero.cta2">Download CV</a>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <span>© 2026 <span data-i18n="name">Khalid Awad</span></span>
+  <a href="#top" data-i18n="foot.top">Back to top ↑</a>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
